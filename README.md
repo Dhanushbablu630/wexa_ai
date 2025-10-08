@@ -127,7 +127,7 @@ Visit [http://localhost:8080](http://localhost:8080)
 ---
 
 ### Some ScreenShorts of my Project
-1. <img width="1920" height="1080" alt="Image" src="https://github.com/user-attachments/assets/0000d2b1-d42e-40b7-935c-5530b3106e08" />
+
 
 
 **This README documents every step needed to reproduce, build, automate, and deploy with industry-standard DevOps tooling.**
