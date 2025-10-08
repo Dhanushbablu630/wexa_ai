@@ -20,7 +20,8 @@ This project demonstrates:
 
 
 ## 📦 Project Structure
-'''wexa_ai/
+'''
+wexa_ai/
   │
   ├── k8s/
   │   ├── deployment.yaml
