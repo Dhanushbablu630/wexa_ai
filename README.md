@@ -20,16 +20,16 @@ This project demonstrates:
 
 ## 📦 Project Structure
 
-wexa_ai/
-├── k8s/
-│ ├── deployment.yaml
-│ └── service.yaml
-├── Dockerfile
-├── .github/
-│ └── workflows/
-│ └── docker-publish.yml
-├── package.json
-└── README.md
+**wexa_ai/
+**├── k8s/
+**│ ├── deployment.yaml
+**│ └── service.yaml
+**├── Dockerfile
+**├── .github/
+**│ └── workflows/
+**│ └── docker-publish.yml
+**├── package.json
+**└── README.md
 
 ---
 
