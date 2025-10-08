@@ -19,7 +19,7 @@ This project demonstrates:
 ---
 
 
-
+## 📦 Project Structure
 wexa_ai/
 │
 ├── k8s/
@@ -36,7 +36,7 @@ wexa_ai/
 │
 └── README.md
 
----
+
 
 ## 1️⃣ Local App Development
 
