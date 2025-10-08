@@ -18,7 +18,7 @@ This project demonstrates:
 
 ---
 
-## 📦 Project Structure
+
 
 wexa_ai/
 │
