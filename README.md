@@ -1,135 +1,129 @@
-Overview
-This project demonstrates how to containerize a Next.js application, automate builds and Docker image publishing with GitHub Actions and Docker Hub, and deploy to Kubernetes on Minikube.
-All steps—from local development to production deployment—are fully automated and documented.
+# 🚀 Node.js App: Docker, GitHub Actions & Kubernetes (Minikube) CI/CD Project
 
-Table of Contents
-Features
+## 📋 Overview
 
-Technologies Used
+This project demonstrates:
+- How to containerize a Next.js app using Docker
+- How to automate image builds and pushes to Docker Hub with GitHub Actions
+- How to deploy your containerized app to Kubernetes (Minikube)
 
-Step 1: Local Development
+---
 
-Step 2: Dockerization
+## 🛠 Technologies Used
 
-Step 3: CI/CD with GitHub Actions
+- Next.js
+- Docker & Docker Hub
+- GitHub Actions (CI/CD)
+- Kubernetes (Minikube)
 
-Step 4: Deploy to Kubernetes (Minikube)
+---
 
-Step 5: Access and Test
+## 📦 Project Structure
 
-Repository Structure
-
-Author
-
-Features
-Next.js app containerized using Docker
-
-Automatic build and push to Docker Hub using GitHub Actions
-
-Kubernetes manifests for scalable deployment
-
-Step-by-step instructions for local and cloud
-
-Technologies Used
-Next.js
-
-Docker, Docker Hub
-
-GitHub Actions
-
-Kubernetes (Manifests, Minikube)
-
-Step 1: Local Development
-Clone the repo:
-
-bash
-git clone https://github.com/dhanushbablu630/wexa_ai.git
-cd wexa_ai
-Install dependencies:
-
-bash
-npm install
-Start the app locally for development:
-
-bash
-npm run dev
-The app runs on http://localhost:3000.
-
-Step 2: Dockerization
-Build the Docker image:
-
-bash
-docker build -t dhanushdocker56/my-node-app:latest .
-Run the Docker container locally:
-
-bash
-docker run -d -p 8080:3000 dhanushdocker56/my-node-app:latest
-Access at http://localhost:8080.
-
-Step 3: CI/CD with GitHub Actions
-Automatic build and Docker image push on every code update:
-
-When you push to main, GitHub Actions:
-
-Checks out code
-
-Builds the Docker image
-
-Pushes the image to Docker Hub (dhanushdocker56/my-node-app:latest)
-
-Workflow file:
-.github/workflows/docker-publish.yml
-
-Secrets management:
-
-Creates Docker Hub access token with write privilege.
-
-Adds DOCKERHUB_USERNAME and DOCKERHUB_TOKEN as repo secrets.
-
-Step 4: Deploy to Kubernetes (Minikube)
-Deployment instructions:
-
-Start Minikube:
-
-bash
-minikube start
-Apply Kubernetes manifests:
-
-bash
-kubectl apply -f k8s/deployment.yaml
-kubectl apply -f k8s/service.yaml
-Check status:
-
-bash
-kubectl get pods
-kubectl get svc
-Step 5: Access and Test
-For Docker:
-Open http://<your-ec2-ip>:8080 (if running on EC2, ensure security group port 8080 is open).
-
-For Minikube:
-Use port-forward or SSH tunnel for cloud VMs:
-
-bash
-kubectl port-forward svc/nodejs-service 8080:3000
-Access at http://localhost:8080.
-
-Repository Structure
-text
 wexa_ai/
 ├── k8s/
-│   ├── deployment.yaml
-│   └── service.yaml
+│ ├── deployment.yaml
+│ └── service.yaml
 ├── Dockerfile
 ├── .github/
-│   └── workflows/
-│       └── docker-publish.yml
+│ └── workflows/
+│ └── docker-publish.yml
 ├── package.json
 └── README.md
-Author
-Dhanushbablu630
 
-Docker Hub: dhanushdocker56
+---
 
-This project demonstrates seamless CI/CD for containerized web applications
-using best practices with Docker, GitHub Actions, and Kubernetes.
+## 1️⃣ Local App Development
+
+Clone the repo and enter the folder
+git clone https://github.com/dhanushbablu630/wexa_ai.git
+cd wexa_ai
+
+Install dependencies
+npm install
+
+Run app locally (port 3000 by default)
+npm run dev
+Visit [http://localhost:3000](http://localhost:3000) to see your app running!
+
+---
+
+## 2️⃣ Dockerize the App
+
+**Build Docker image:**
+docker build -t dhanushdocker56/my-node-app:latest .
+
+**Run container locally:**
+Visit [http://localhost:8080](http://localhost:8080)
+
+---
+
+## 3️⃣ Set Up CI/CD with GitHub Actions + Docker Hub
+
+- Workflow file: `.github/workflows/docker-publish.yml`
+- Secrets:
+    - `DOCKERHUB_USERNAME` = Your Docker Hub username
+    - `DOCKERHUB_TOKEN` = Docker Hub access token (with push permissions)
+
+**How it works:**
+- Every push to `main` triggers:
+    - Code checkout
+    - Docker image build
+    - Login to Docker Hub
+    - Image push to `dhanushdocker56/my-node-app:latest`
+
+**Check builds:**  
+Go to the **Actions** tab in your repo for build status.
+
+**Check images:**  
+Visit [Docker Hub - dhanushdocker56/my-node-app](https://hub.docker.com/repository/docker/dhanushdocker56/my-node-app)
+
+---
+
+## 4️⃣ Deploy to Kubernetes (Minikube)
+
+Start Minikube
+minikube start
+
+Apply manifests
+kubectl apply -f k8s/deployment.yaml
+kubectl apply -f k8s/service.yaml
+
+Check resources
+kubectl get pods
+kubectl get svc
+
+---
+
+## 5️⃣ Access the App (Cloud/VM)
+
+**Docker Standalone:**
+- Open EC2 security group port 8080.
+- Visit `http://<your-ec2-public-ip>:8080` in your browser.
+
+**Minikube/K8s (Port-Forward method):**
+kubectl port-forward svc/nodejs-service 8080:3000
+Visit [http://localhost:8080](http://localhost:8080)
+
+---
+
+## 🙋 Author
+
+**Name**: Dhanushbablu630  
+**Docker Hub**: [dhanushdocker56/my-node-app](https://hub.docker.com/repository/docker/dhanushdocker56/my-node-app)
+
+
+---
+
+## 🎯 Summary of Steps
+
+1. Develop with Next.js (locally)
+2. Containerize with Docker
+3. Push code to GitHub → triggers Actions → builds image & pushes to Docker Hub
+4. Deploy image on Kubernetes in Minikube
+5. Access app via Docker/Kubernetes
+
+---
+
+**This README documents every step needed to reproduce, build, automate, and deploy with industry-standard DevOps tooling.**
+
