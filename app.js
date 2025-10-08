@@ -28,7 +28,7 @@ app.get('/', (req, res) => {
       </head>
       <body>
         <div class="container">
-          <h1>Welcome to My Professional Node.js App 🚀</h1>
+          <h1>Welcome to My Node.js Assignment for WEXA_AI  🚀</h1>
           <p>This project demonstrates containerization, CI/CD, and Kubernetes deployment using Docker and GitHub Actions.</p>
           <hr>
           <ul>
