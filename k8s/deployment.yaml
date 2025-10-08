@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: nodejs
-        image: ghcr.io/dhanushbablu630/my-node-app:latest
+        image: ghcr.io/dhanushdocker56/my-node-app:latest
         ports:
         - containerPort: 3000
         imagePullPolicy: Always
